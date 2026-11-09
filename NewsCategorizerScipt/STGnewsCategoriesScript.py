@@ -72,7 +72,7 @@ for i, article in enumerate(articles, 1):
     raw_content = article.Content if article.Content else ""
     clean_content = raw_content.split('[+')[0].strip()
 
-    print(f"[{i}/{total_articles}] Generálás: {title[:50]}...")
+    print(f"[{i}/{total_articles}]...")
 
     prompt = f"""You are a highly accurate financial and political news classifier.
     Classify the given news article into EXACTLY ONE of the following categories: {categories_string}.
@@ -182,7 +182,7 @@ for res in results:
     category_str = res[2].ljust(20)
     title_str = res[1][:120] + "..." if len(res[1]) > 120 else res[1]
     
-    print(f"ID: {article_id_str} | Kat: {category_str} | Cím: {title_str}")
+    #print(f"ID: {article_id_str} | Kat: {category_str} | Cím: {title_str}")
 
 print("-" * 50)
 print(f"Összes futási idő: {elapsed_time:.2f} másodperc.")
