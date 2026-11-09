@@ -21,10 +21,7 @@ if not model:
 # 1. ADATOK LEKÉRÉSE (Read-only)
 print("Csatlakozás az adatbázishoz...")
 dimfact_conn = pyodbc.connect(conn_str_dimfact)
-# conn = pyodbc.connect('Driver={SQL Server};'
-#                       'Server=DESKTOP-VEDC4M9\SQLEXPRESS01;'
-#                       'Database=Onvezetett_laboratorium;'
-#                       'Trusted_Connection=yes;')
+
 dimdact_cursor = dimfact_conn.cursor()
 
 # Olvasuk a kategóriákat a DimCategory táblából, hogy biztosan naprakészek legyenek
@@ -176,13 +173,6 @@ raw_conn.close()
 print("\n" + "="*50)
 print(" VÉGLEGES EREDMÉNYEK ".center(50, "="))
 print("="*50)
-
-for res in results:
-    article_id_str = str(res[0]).ljust(4) # Hogy szépen egy oszlopban legyenek
-    category_str = res[2].ljust(20)
-    title_str = res[1][:120] + "..." if len(res[1]) > 120 else res[1]
-    
-    #print(f"ID: {article_id_str} | Kat: {category_str} | Cím: {title_str}")
 
 print("-" * 50)
 print(f"Összes futási idő: {elapsed_time:.2f} másodperc.")

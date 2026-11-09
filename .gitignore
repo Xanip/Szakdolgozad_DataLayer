@@ -5,7 +5,7 @@
 # =========================
 # PYTHON FÁJLOK
 # =========================
-# A virtuális környezet (a képen látható mappa)
+# A virtuális környezet
 Python/venv/
 
 # Python által futás közben generált cache fájlok
@@ -34,3 +34,6 @@ Exchange-rates_News_SSISproject/obj/
 # =========================
 # Opcionális: Ha később jelszavakat/API kulcsokat mentesz ki
 .env
+
+# analysis results
+NewsCategorizerScipt/tests/results/
